@@ -88,7 +88,6 @@
             margin-bottom: 0.5rem;
         }
 
-        /* Pulsante per mostrare/nascondere la descrizione */
         .btn-expand {
             background: none;
             border: none;
@@ -112,16 +111,15 @@
             transition: transform 0.3s ease;
         }
 
-        /* Testo della descrizione nascondibile */
         .project-desc {
             color: var(--text-muted);
             font-size: 0.95rem;
             margin-bottom: 1rem;
-            display: none; /* Nascosto di default */
+            display: none;
         }
 
         .project-card.open .project-desc {
-            display: block; /* Mostrato quando aperto */
+            display: block;
         }
 
         .project-card.open .arrow {
@@ -246,7 +244,12 @@
                         <span class="tag">localStorage</span>
                     </div>
                 </div>
-                <a href="Passaggio parametri con localStorage/PaginaDati.html" class="btn-link" target="_blank">Vedi Progetto</a>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <a href="Passaggio parametri con localStorage/PaginaDati.html" class="btn-link" target="_blank">1. Pagina Dati</a>
+                    <a href="Passaggio parametri con localStorage/PaginaSpedizione.html" class="btn-link" target="_blank">2. Pagina Spedizione</a>
+                    <a href="Passaggio parametri con localStorage/PaginaFatturazione.html" class="btn-link" target="_blank">3. Pagina Fatturazione</a>
+                    <a href="Passaggio parametri con localStorage/PaginaRiepilogo.html" class="btn-link" target="_blank">4. Pagina Riepilogo</a>
+                </div>
             </div>
 
         </main>
