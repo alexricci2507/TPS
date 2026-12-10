@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>4. Riepilogo</h3>
+    <div id="risultato"></div>
+
+    <script>
+        let nome = String(localStorage.getItem("nome"));
+        let cognome = String(localStorage.getItem("cognome"));
+        let eta = Number(localStorage.getItem("eta"));
+        let sesso = String(localStorage.getItem("sesso"));
+
+        let indSped = String(localStorage.getItem("indSped"));
+        let cittaSped = String(localStorage.getItem("cittaSped"));
+        let nazSped = String(localStorage.getItem("nazSped"));
+
+        let indFatt = String(localStorage.getItem("indFatt"));
+        let cittaFatt = String(localStorage.getItem("cittaFatt"));
+        let nazFatt = String(localStorage.getItem("nazFatt"));
+        let cf = String(localStorage.getItem("cf"));
+
+        document.getElementById("risultato").innerHTML = 
+            "<b>Personali:</b> " + nome + " " + cognome + ", " + eta + " anni (" + sesso + ")<br>" +
+            "<b>Spedizione:</b> " + indSped + ", " + cittaSped + " (" + nazSped + ")<br>" +
+            "<b>Fatturazione:</b> " + indFatt + ", " + cittaFatt + " (" + nazFatt + ") - CF: " + cf;
+    </script>
+</body>
+</html>
