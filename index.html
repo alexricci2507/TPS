@@ -88,11 +88,44 @@
             margin-bottom: 0.5rem;
         }
 
+        /* Pulsante per mostrare/nascondere la descrizione */
+        .btn-expand {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-expand:hover {
+            text-decoration: underline;
+        }
+
+        .arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        /* Testo della descrizione nascondibile */
         .project-desc {
             color: var(--text-muted);
             font-size: 0.95rem;
             margin-bottom: 1rem;
-            flex-grow: 1;
+            display: none; /* Nascosto di default */
+        }
+
+        .project-card.open .project-desc {
+            display: block; /* Mostrato quando aperto */
+        }
+
+        .project-card.open .arrow {
+            transform: rotate(180deg);
         }
 
         .tags {
@@ -152,6 +185,9 @@
             <div class="project-card">
                 <div>
                     <h2 class="project-title">Tabella Anagrafica</h2>
+                    <button class="btn-expand" onclick="toggleDesc(this)">
+                        Descrizione <span class="arrow">▼</span>
+                    </button>
                     <p class="project-desc">Si realizzi una gabbia grafica contenente 4 edit type="text" ed 1 edit type="number" rappresentanti rispettivamente: Nome, Cognome, Indirizzo, Città, età (number)</p>
                     <div class="tags">
                         <span class="tag">HTML</span>
@@ -166,6 +202,9 @@
             <div class="project-card">
                 <div>
                     <h2 class="project-title">Calcolatrice</h2>
+                    <button class="btn-expand" onclick="toggleDesc(this)">
+                        Descrizione <span class="arrow">▼</span>
+                    </button>
                     <p class="project-desc">SI realizzi una semi-calcolatrice con due input type="text". Attraverso 4 tasti corrispondenti alle 4 operazioni principali si associ la funzione corrispondente.</p>
                     <div class="tags">
                         <span class="tag">HTML</span>
@@ -179,14 +218,35 @@
             <!-- PROGETTO 3 -->
             <div class="project-card">
                 <div>
-                    <h2 class="project-title">Progetto 3</h2>
-                    <p class="project-desc">Descrizione del terzo progetto.</p>
+                    <h2 class="project-title">Cifrario di Cesare</h2>
+                    <button class="btn-expand" onclick="toggleDesc(this)">
+                        Descrizione <span class="arrow">▼</span>
+                    </button>
+                    <p class="project-desc">Applicazione web per cifrare e decifrare messaggi di testo utilizzando l'algoritmo di sostituzione del Cifrario di Cesare con chiave numerica.</p>
                     <div class="tags">
+                        <span class="tag">HTML</span>
                         <span class="tag">CSS</span>
                         <span class="tag">JavaScript</span>
                     </div>
                 </div>
-                <a href="INSERISCI_LINK_PROGETTO_3" class="btn-link" target="_blank">Vedi Progetto</a>
+                <a href="CifrarioDiCesare.html" class="btn-link" target="_blank">Vedi Progetto</a>
+            </div>
+
+            <!-- PROGETTO 4 -->
+            <div class="project-card">
+                <div>
+                    <h2 class="project-title">Passaggio parametri con localStorage</h2>
+                    <button class="btn-expand" onclick="toggleDesc(this)">
+                        Descrizione <span class="arrow">▼</span>
+                    </button>
+                    <p class="project-desc">Si realizzino quattro pagine (4) che permettano di "trasportare" i dati da una pagina e l'altra con l'ausilio del localStorage (dati personali, spedizione, fatturazione e riepilogo finale).</p>
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">localStorage</span>
+                    </div>
+                </div>
+                <a href="Passaggio parametri con localStorage/PaginaDati.html" class="btn-link" target="_blank">Vedi Progetto</a>
             </div>
 
         </main>
@@ -195,6 +255,13 @@
             <p>&copy; 2026 Alessandro Riccitelli - Tutti i diritti riservati</p>
         </footer>
     </div>
+
+    <script>
+        function toggleDesc(btn) {
+            const card = btn.closest('.project-card');
+            card.classList.toggle('open');
+        }
+    </script>
 
 </body>
 </html>
