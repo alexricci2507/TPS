@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>3. Dati Fatturazione</h3>
+    Indirizzo: <input type="text" id="indFatt"><br>
+    Città: <input type="text" id="cittaFatt"><br>
+    Nazione: <input type="text" id="nazFatt"><br>
+    Codice Fiscale: <input type="text" id="cf"><br>
+    <button onclick="salva()">Avanti</button>
+
+    <script>
+        function salva() {
+            let indirizzo = String(document.getElementById("indFatt").value);
+            let citta = String(document.getElementById("cittaFatt").value);
+            let nazione = String(document.getElementById("nazFatt").value);
+            let cf = String(document.getElementById("cf").value).toUpperCase();
+
+            localStorage.setItem("indFatt", indirizzo);
+            localStorage.setItem("cittaFatt", citta);
+            localStorage.setItem("nazFatt", nazione);
+            localStorage.setItem("cf", cf);
+
+            location.href = "pagina4.html";
+        }
+    </script>
+</body>
+</html>
