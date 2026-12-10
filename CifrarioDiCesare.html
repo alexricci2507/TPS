@@ -1,0 +1,40 @@
+<body>
+  <h1>Cifrario di Cesare</h1>
+  <input type="text" id="inputFrase">
+  <input type="number" id="inputChiave">
+  <button onclick="cripta()">Cripta</button>
+  <p id="output"></p>
+
+  <script>
+    function cripta() {
+      let fraseOriginale = document.getElementById("inputFrase").value.toUpperCase();
+      let chiave = parseInt(document.getElementById("inputChiave").value);
+      let lettere = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let fraseCifrata = "";
+
+      for (let indiceFrase = 0; indiceFrase < fraseOriginale.length; indiceFrase++) {
+        let letteraCorrente = fraseOriginale[indiceFrase];
+        let indiceTrovato = -1;
+
+        for (let indiceLettere = 0; indiceLettere < lettere.length; indiceLettere++) {
+          if (lettere[indiceLettere] == letteraCorrente) {
+            indiceTrovato = indiceLettere;
+          }
+        }
+
+        if (indiceTrovato != -1) {
+          let nuovoIndice = indiceTrovato + chiave;
+          if (nuovoIndice >= 26) {
+            nuovoIndice = nuovoIndice - 26;
+          }
+          fraseCifrata = fraseCifrata + lettere[nuovoIndice];
+        } else {
+          fraseCifrata = fraseCifrata + letteraCorrente;
+        }
+      }
+
+      document.getElementById("output").textContent = "Risultato: " + fraseCifrata;
+    }
+  </script>
+</body>
+</html>
